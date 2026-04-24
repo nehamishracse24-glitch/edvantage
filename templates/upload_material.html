@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card glass-card">
+        <h2>Upload Material for {{ course.title }}</h2>
+        
+        <form method="POST" action="{{ url_for('upload_material', course_id=course.id) }}" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title">Material Title</label>
+                <input type="text" id="title" name="title" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="content">Text Content (Optional if uploading file)</label>
+                <textarea id="content" name="content" rows="4" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="file">Upload File (PDF/Notes)</label>
+                <input type="file" id="file" name="file" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Upload Material</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

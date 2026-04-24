@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container" style="max-width: 800px;">
+    <div class="dashboard-header">
+        <h2>{{ quiz.title }}</h2>
+        <div class="timer" id="quizTimer" style="font-weight: bold; color: var(--primary);">00:00</div>
+    </div>
+    
+    <div class="card glass-card">
+        <form method="POST" action="{{ url_for('take_quiz', quiz_id=quiz.id) }}" id="quizForm">
+            <input type="hidden" name="time_taken" id="time_taken" value="0">
+            
+            {% for q in quiz.questions %}
+            <div class="question-block" style="margin-bottom: 20px;">
+                <h4>{{ loop.index }}. {{ q.text }}</h4>
+                <div class="radio-group" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                    <label>
+                        <input type="radio" name="q_{{ q.id }}" value="A" required> {{ q.opt_a }}
+                    </label>
+                    <label>
+                        <input type="radio" name="q_{{ q.id }}" value="B"> {{ q.opt_b }}
+                    </label>
+                    <label>
+                        <input type="radio" name="q_{{ q.id }}" value="C"> {{ q.opt_c }}
+                    </label>
+                    <label>
+                        <input type="radio" name="q_{{ q.id }}" value="D"> {{ q.opt_d }}
+                    </label>
+                </div>
+            </div>
+            <hr>
+            {% endfor %}
+            
+            <button type="submit" class="btn btn-primary btn-block">Submit Quiz</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    let startTime = Date.now();
+    let timerElement = document.getElementById('quizTimer');
+    let timeInput = document.getElementById('time_taken');
+    
+    setInterval(function() {
+        let elapsed = Date.now() - startTime;
+        let seconds = Math.floor((elapsed / 1000) % 60);
+        let minutes = Math.floor((elapsed / (1000 * 60)) % 60);
+        
+        timerElement.innerText = (minutes < 10 ? "0" + minutes : minutes) + ":" + (seconds < 10 ? "0" + seconds : seconds);
+        // Set time_taken to minutes, minimum 1 minute for ML model to make sense if very quick
+        timeInput.value = Math.max(1, Math.ceil(elapsed / (1000 * 60)));
+    }, 1000);
+</script>
+{% endblock %}

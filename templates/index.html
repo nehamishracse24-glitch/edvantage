@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Welcome to <span class="gradient-text">EdVantage</span></h1>
+        <p class="hero-subtitle">The intelligent Mini MOOC platform that adapts to your learning pace.</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Get Started</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline btn-lg">Login</a>
+        </div>
+    </div>
+    <div class="hero-image-placeholder">
+        <!-- We will create a glassmorphism card here -->
+        <div class="glass-card decorative-card">
+            <div class="stat-row">
+                <div class="stat-icon">📈</div>
+                <div>
+                    <h4>ML Predictions</h4>
+                    <p>Real-time performance tracking</p>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-icon">🏆</div>
+                <div>
+                    <h4>Gamification</h4>
+                    <p>Earn badges and streaks</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="features">
+    <div class="feature-card">
+        <div class="icon">🤖</div>
+        <h3>AI Evaluation</h3>
+        <p>Get instant feedback and performance predictions using Machine Learning.</p>
+    </div>
+    <div class="feature-card">
+        <div class="icon">📚</div>
+        <h3>Rich Content</h3>
+        <p>Access high-quality study materials tailored to your courses.</p>
+    </div>
+    <div class="feature-card">
+        <div class="icon">📊</div>
+        <h3>Analytics</h3>
+        <p>Visualize your progress with interactive charts and dashboards.</p>
+    </div>
+</section>
+{% endblock %}

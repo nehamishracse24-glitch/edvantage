@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>Welcome, {{ current_user.username }}!</h2>
+        <div class="badges-container">
+            {% if current_user.badges %}
+                {% for badge in current_user.badges.split(',') %}
+                    {% if badge %}
+                        <span class="achievement-badge" title="{{ badge }}">🏅 {{ badge }}</span>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <span class="text-muted">Take quizzes to earn badges!</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card glass-card">
+            <h3>Available Courses</h3>
+            <div class="course-grid">
+                {% for course in courses %}
+                <div class="course-card">
+                    <h4>{{ course.title }}</h4>
+                    <p>{{ course.description[:50] }}...</p>
+                    <a href="{{ url_for('view_course', course_id=course.id) }}" class="btn btn-outline btn-sm">View Course</a>
+                </div>
+                {% else %}
+                <p>No courses available at the moment.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card glass-card">
+            <h3>Your Recent Performance</h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Quiz</th>
+                            <th>Score</th>
+                            <th>Category</th>
+                            <th>ML Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for attempt in attempts[:5] %}
+                        <tr>
+                            <td>{{ attempt.quiz.title }}</td>
+                            <td>{{ attempt.score }}%</td>
+                            <td><span class="badge badge-{{ attempt.performance_category|lower }}">{{ attempt.performance_category }}</span></td>
+                            <td>
+                                {% if attempt.performance_category == 'Poor' %}
+                                    <span class="text-danger">Revise weak topics!</span>
+                                {% elif attempt.performance_category == 'Average' %}
+                                    <span class="text-warning">Good, but attempt more quizzes.</span>
+                                {% else %}
+                                    <span class="text-success">Excellent work! Keep it up.</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4">No quiz attempts yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card glass-card full-width">
+            <h3>Performance Analytics</h3>
+            <div class="charts-container">
+                <div class="chart-box">
+                    <canvas id="scoreTrendChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <canvas id="timeVsScoreChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart Data Scripts -->
+<script>
+    const attemptsData = [
+        {% for attempt in attempts|reverse %}
+            {
+                quiz: "{{ attempt.quiz.title }}",
+                score: {{ attempt.score }},
+                time: {{ attempt.time_taken }}
+            },
+        {% endfor %}
+    ];
+</script>
+{% endblock %}
